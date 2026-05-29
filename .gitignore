@@ -1,0 +1,18 @@
+# Fichiers sensibles
+includes/db.php
+api/football.php
+reset_password.php
+
+# Cache API
+api/cache/
+
+# Images (trop lourdes pour GitHub)
+images/*.jpg
+images/*.jpeg
+images/*.png
+images/*.webp
+images/*.gif
+
+# Système
+.DS_Store
+Thumbs.db

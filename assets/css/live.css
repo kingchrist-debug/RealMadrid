@@ -1,0 +1,376 @@
+/* ================================================
+   LIVE.CSS — Page temps réel Real Madrid
+   ================================================ */
+
+/* Layout principal */
+.live-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 60px 32px 0;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.live-col { display: flex; flex-direction: column; }
+.live-col--standings {}
+
+/* ================================================
+   BANNIÈRE LIVE
+   ================================================ */
+.live-banner {
+  background: linear-gradient(90deg, #8B0000, #C41E3A);
+  padding: 20px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 0;
+}
+.live-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: white;
+  text-transform: uppercase;
+}
+.live-dot {
+  width: 10px;
+  height: 10px;
+  background: #ff3333;
+  border-radius: 50%;
+  animation: livePulse 1s ease-in-out infinite;
+  box-shadow: 0 0 10px #ff3333;
+}
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.6; }
+}
+.live-banner__comp {
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+}
+.live-banner__score {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.live-team {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+  letter-spacing: 1px;
+}
+.live-score {
+  font-family: var(--ff-display);
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: white;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+.live-banner__min {
+  font-family: var(--ff-mono);
+  font-size: 1rem;
+  color: #ffcc00;
+  font-weight: 700;
+  animation: livePulse 1s ease-in-out infinite;
+}
+
+/* ================================================
+   BLOCS
+   ================================================ */
+.live-block {
+  background: var(--dark2);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 28px;
+}
+.live-block__header { margin-bottom: 24px; }
+.live-block__title {
+  font-family: var(--ff-display);
+  font-weight: 900;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  color: var(--white);
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.api-empty {
+  font-family: var(--ff-serif);
+  font-style: italic;
+  color: rgba(255,255,255,0.25);
+  font-size: 0.95rem;
+  padding: 24px 0;
+  text-align: center;
+}
+
+/* ================================================
+   CARTE MATCH À VENIR
+   ================================================ */
+.match-live-card {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background var(--t);
+}
+.match-live-card:last-child { border-bottom: none; }
+.match-live-card:hover { background: rgba(255,255,255,0.02); padding-left: 8px; padding-right: 8px; }
+
+.mlc-comp {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.mlc-teams {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.mlc-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+.mlc-team--right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.mlc-crest {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.mlc-name {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.7);
+}
+.mlc-name--rm { color: var(--gold); }
+.mlc-vs {
+  font-family: var(--ff-mono);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+.mlc-meta {
+  display: flex;
+  gap: 16px;
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+
+/* ================================================
+   CARTE RÉSULTAT
+   ================================================ */
+.result-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: padding var(--t);
+}
+.result-card:last-child { border-bottom: none; }
+.result-card:hover { padding-left: 8px; }
+
+.rc-result {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-mono);
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+.rc-result--w { background: rgba(39,174,96,0.2);  color: #27ae60; border: 1px solid rgba(39,174,96,0.3); }
+.rc-result--l { background: rgba(192,57,43,0.2);  color: #e74c3c; border: 1px solid rgba(192,57,43,0.3); }
+.rc-result--d { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.1); }
+
+.rc-info { flex: 1; }
+.rc-comp {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.rc-match {
+  font-family: var(--ff-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 1px;
+}
+.rc-score {
+  color: var(--white);
+  font-size: 1.1rem;
+  margin: 0 6px;
+}
+.rc-date {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.25);
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+.rc-crest {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ================================================
+   TABLEAU CLASSEMENT
+   ================================================ */
+.standings-table { width: 100%; }
+.st-header, .st-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 36px 28px 36px 70px;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+}
+.st-header {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 4px;
+  padding-bottom: 12px;
+}
+.st-row {
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-family: var(--ff-mono);
+  font-size: 0.78rem;
+  transition: background var(--t), padding var(--t);
+  cursor: default;
+}
+.st-row:hover { background: rgba(255,255,255,0.03); padding-left: 8px; }
+.st-row--rm {
+  background: rgba(201,162,39,0.06) !important;
+  border-left: 2px solid var(--gold);
+  padding-left: 8px;
+}
+.st-row--rm .st-team { color: var(--gold) !important; }
+.st-row--rm .st-pts { color: var(--gold); font-weight: 700; }
+
+.st-pos {
+  font-weight: 700;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.st-pos--ucl { color: #3498db !important; }
+.st-pos--el  { color: #e67e22 !important; }
+
+.st-team {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.st-crest {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.st-pts {
+  color: var(--white);
+  font-weight: 700;
+  text-align: center;
+}
+.st-played { color: rgba(255,255,255,0.35); text-align: center; }
+.st-gd { text-align: center; color: rgba(255,255,255,0.4); font-size: 0.7rem; }
+.st-gd--pos { color: #27ae60; }
+.st-gd--neg { color: #e74c3c; }
+
+/* Forme */
+.st-form {
+  display: flex;
+  gap: 3px;
+  justify-content: flex-end;
+}
+.form-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  font-weight: 700;
+  font-family: var(--ff-mono);
+}
+.form-w { background: rgba(39,174,96,0.3);  color: #27ae60; }
+.form-l { background: rgba(231,76,60,0.3);  color: #e74c3c; }
+.form-d { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); }
+
+/* Légende */
+.standings-legend {
+  display: flex;
+  gap: 20px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 1px;
+}
+.leg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.standings-legend .st-pos--ucl { background: #3498db; }
+.standings-legend .st-pos--el  { background: #e67e22; }
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+@media(max-width: 900px) {
+  .live-layout { grid-template-columns: 1fr; }
+  .st-header, .st-row { grid-template-columns: 28px 1fr 32px 24px 32px 60px; }
+}
+@media(max-width: 480px) {
+  .st-form { display: none; }
+  .st-header, .st-row { grid-template-columns: 24px 1fr 30px 22px 28px; }
+}
